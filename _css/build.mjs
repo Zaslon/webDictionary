@@ -4,7 +4,7 @@
 //   node _css/build.mjs
 //
 // zaslon-site 本体の _css/build.mjs と同じ処理で、違うのは読む場所と書き出す場所だけ。
-// キーカラーの置き換え（KEY_TO_GRAY・LINK）は本体と同じ値にしておくこと。食い違うと辞書と本体で色が変わる。
+// design-system.full.css は本体と同じ版にしておくこと。食い違うと辞書と本体で色が変わる。
 //
 // 部品を使い始めたり ZasDesignSystem を更新したりしたら、design-system.full.css を差し替えて実行し直すこと。
 // 使っているかどうかは、下の SCAN にあるファイルに dads-* / sw-* のクラス名が書かれているかで判定する。
@@ -36,32 +36,7 @@ const usedClasses = new Set(siteText.match(/\b(?:dads|sw)-[a-zA-Z0-9_-]+/g));
 
 // ---- 構文解析 ----
 // 入れ子の CSS は使われていない前提で、宣言と子ブロックの並びとして読む。文字列とコメントは飛ばす。
-const exported = await readFile(SOURCE, 'utf8');
-
-// ---- キーカラーをグレーにする ----
-// ZasDesignSystem の書き出しはキーカラーが青だが、本体は無彩色を基調にしている。辞書も本体に合わせる。
-// 灰色は各段階と相対輝度が同じ値にしてあるので、白・背景とのコントラスト比は書き出し時の検証結果のまま保たれる。
-// 青の値はテーマの層にしか現れない（部品の CSS は変数で参照する）ので、値の文字列で置き換えてよい。
-const KEY_TO_GRAY = {
-  '#E6EDFD': '#EDEDED', '#D8E3FF': '#E3E3E3', '#B9CDFF': '#CDCDCD', '#9AB6FF': '#B7B7B7',
-  '#7A9CFF': '#A0A0A0', '#597EFB': '#868686', '#4061DB': '#6B6B6B', '#2E49C1': '#565656',
-  '#2238B0': '#474747', '#1C2EA6': '#3F3F3F', '#141D94': '#323232', '#0C1371': '#242424',
-  '#060A50': '#171717',
-};
-// リンクだけは青にする。灰色のままだと地の文と色で見分けられないため。
-// 置き換え前の値で明暗を見分ける（ライトはキーの 700/600、ダークは 300/200 が入っている）。
-const LINK = [
-  ['--sw-color-link', '#2E49C1', '#1A5FB4'],
-  ['--sw-color-link-hover', '#4061DB', '#3A75C4'],
-  ['--sw-color-link', '#9AB6FF', '#85B4F0'],
-  ['--sw-color-link-hover', '#B9CDFF', '#A9CBF5'],
-];
-let recolored = exported;
-for (const [name, from, to] of LINK) {
-  recolored = recolored.replace(new RegExp(`(${name}\\s*:\\s*)${from}(?=\\s*[;}])`, 'gi'), `$1${to}`);
-}
-const keyPattern = new RegExp(Object.keys(KEY_TO_GRAY).join('|') + '(?![0-9a-fA-F])', 'gi');
-const src = recolored.replace(keyPattern, (hex) => KEY_TO_GRAY[hex.toUpperCase()]);
+const src = await readFile(SOURCE, 'utf8');
 
 const license = src.match(/^\s*\/\*[\s\S]*?\*\//)[0].trim();
 

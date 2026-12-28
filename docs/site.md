@@ -5,7 +5,7 @@
 本体の `common/config.php` / `site_config()` に対応し、`site_url`・`ga_id`・コピーライトの表記形式は本体と一致させること。
 
 ページ間メニューは `buildPageMenu($currentPageKey)` が組み立てる。
-- 辞書内のページは `pages`、辞書外へのリンクは `menu_before` / `menu_after` に書く
+- 辞書内のページは `pages`、辞書外へのリンクは `menu_after` に書く
 - `pages` の `dict` はヘッダのサイト名のリンク先にも使う
 - 今いるページは `aria-current="page"` で示す
 
@@ -27,8 +27,13 @@
 本体のサイト直下のものをルートからの絶対パスで指す。辞書単体で開くとアイコンは出ない（表示には影響しない）。
 
 ## サイト情報の帯（site-info.php）
-本体の `common/config.php` を読み、`profile`（自己紹介）、`idyerin` セクションの `links`、既定の `menu` をフッタの上に並べる。
+本体の `common/config.php` を読み、`profile`（自己紹介）、`idyerin` セクションの `links` をフッタの上に並べる。
 本体の設定を変えれば辞書にも反映される。本体が無い環境では帯を出さない。
+
+## 検索仕様（spec.php）
+`spec.md`（Markdown）を凡例と同じ変換・見た目で表示する。見出しは `spec.php` が出すので、`spec.md` は `##` から始める。
+検索の挙動を変えたら `spec.md` も直すこと。
+本体の旧URL `/idyerin/検索仕様/` は本体の `common/redirects.php` がここへ転送する。
 
 ## 凡例（legend.php）
 `idyer.json` の `legend`（Markdown）を表示する。記法は本体 README の「Markdown対応記法」参照。

@@ -19,7 +19,7 @@ node _css/build.mjs
 ```
 - 使っている部品は辞書直下の `*.php` / `*.js` / `*.css` 中の `dads-*` / `sw-*` クラス名で判定する。**クラス名を文字列連結で組み立てると検出されず CSS が消える**
 - 凡例で本体の `common/markdown.php` が付けるクラスは `build.mjs` の `RENDERER_CLASSES` に並べてある。本体側を変えたら合わせる
-- `KEY_TO_GRAY`・`LINK` は本体の `_css/build.mjs` と同じ値にすること
+- 色は ZasDesignSystem の値のまま使う。`design-system.full.css` は本体の `_css/` と同じ版にすること
 - ZasDesignSystem を更新したら `_css/design-system.full.css` を差し替えて実行し直す
 
 ## 書体

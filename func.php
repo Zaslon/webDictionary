@@ -56,9 +56,6 @@ function dictConfig(){
 function buildPageMenu($currentPageKey){
 	$config = dictConfig();
 	$menu = array();
-	foreach ($config['menu_before'] as $label => $path){
-		$menu[] = array('label' => $label, 'url' => $path, 'current' => false);
-	}
 	foreach ($config['pages'] as $pageKey => $page){
 		$menu[] = array('label' => $page['label'], 'url' => $page['path'], 'current' => ($pageKey === $currentPageKey));
 	}
