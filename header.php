@@ -6,7 +6,6 @@
 //  $pageScripts : <head>で読み込む追加スクリプトのURL。描画前に効かせたいものだけ置く
 //  $pageDeferredScripts : deferで読み込む追加スクリプトのURL。描画を待たせたくないもの
 //  $pageNoIndex : trueにすると検索避け（noindex）を出し、canonicalは出さない
-//  $pageWide    : trueにするとヘッダと本文を本体（zaslon-site）と同じ広い幅にする。グラフや幅の広い表のあるページ用
 //<main>は開いたまま返す。footer.php が閉じる。
 //見た目の部品は ZasDesignSystem（design-system.css）のものをマークアップごと使う。
 //クラス名・data-* 属性・読み上げ用の要素を省くと部品の見た目や読み上げが崩れるので、消さないこと。
@@ -26,7 +25,6 @@ $pageDeferredScripts = isset($pageDeferredScripts) ? $pageDeferredScripts : arra
 $pageNoIndex = isset($pageNoIndex) ? $pageNoIndex : false;
 $pageHeading = isset($pageHeading) ? $pageHeading : null;
 $pageHeadingInContent = isset($pageHeadingInContent) ? $pageHeadingInContent : false;
-$pageWide = isset($pageWide) ? $pageWide : false;
 $brandTag = ($pageHeading === null && !$pageHeadingInContent) ? 'h1' : 'p';
 ?>
 <!DOCTYPE html>
@@ -139,7 +137,7 @@ $ogImage = absoluteUrl($config['og_image']);
 <meta name="apple-mobile-web-app-title" content="<?php echo h($config['app_name']); ?>" />
 <title><?php echo h($config['site_title']); ?></title>
 </head>
-<body<?php echo $pageWide ? ' class="page-wide"' : ''; ?>>
+<body>
 <?php //livesearch.js がページ内の移動の知らせ（dict:navigate）をこの要素で受けるため、class="all" を消さないこと ?>
 <div class="all">
 <a class="skip-link" href="#main">本文へ移動</a>
