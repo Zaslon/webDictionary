@@ -26,6 +26,10 @@
 ## アイコン
 本体のサイト直下のものをルートからの絶対パスで指す。辞書単体で開くとアイコンは出ない（表示には影響しない）。
 
+## サイト情報の帯（site-info.php）
+本体の `common/config.php` を読み、`profile`（自己紹介）、`idyerin` セクションの `links`、既定の `menu` をフッタの上に並べる。
+本体の設定を変えれば辞書にも反映される。本体が無い環境では帯を出さない。
+
 ## 凡例（legend.php）
 `idyer.json` の `legend`（Markdown）を表示する。記法は本体 README の「Markdown対応記法」参照。
 （`zpdicOnline.enableMarkdown` は ZpDIC の単語欄の設定で、`legend` とは無関係）

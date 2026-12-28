@@ -1,6 +1,7 @@
 # 見た目
 zaslon.info 本体と同じく ZasDesignSystem（デジタル庁デザインシステムが基）に従う。
-ヘッダ・フッタ・ページ見出しは本体の `common/header.php` / `css/style.css` と同じマークアップと規則。
+ヘッダ・サイト情報の帯・フッタ・見出し・ページの幅は本体の `common/*.php` / `css/style.css` と同じマークアップと規則。
+`flag.svg` は本体の `css/flag.svg` の写しなので、本体で差し替えたらコピーし直し、`dict.css` の `.site-flag` の倍率もそろえる。
 
 ## CSS の構成
 | ファイル | 中身 | 編集 |
@@ -22,7 +23,7 @@ node _css/build.mjs
 - ZasDesignSystem を更新したら `_css/design-system.full.css` を差し替えて実行し直す
 
 ## 書体
-本文は `--font-family-sans`、サイト名は本体と同じ `"Noto Serif Display", "Noto Serif JP"` 系（狭い画面では 24px）。
+本文は `--font-family-sans`、サイト名は本体と同じ `"Noto Serif Display", "Noto Serif JP"` 系。紋章に重ならず1行に収まる大きさを `header.php` の `fitSiteHeader` が選ぶ。
 `Endrata`（イジェール文字）と `Doulos SIL`（発音記号）は上の指定より優先される。
 
 ## ダークモード

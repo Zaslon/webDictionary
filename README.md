@@ -41,6 +41,8 @@ php logger/idyer_logger.php
 | `view.php` | 検索結果の HTML 出力 |
 | `markdown.php` | 凡例用の簡易 Markdown 変換（本体が無い環境用） |
 | `header.php` / `footer.php` | 全ページ共通のレイアウト |
+| `site-info.php` | フッタの上のサイト情報の帯（[docs/site.md](docs/site.md)） |
+| `flag.svg` | ヘッダの旗の図。本体の `css/flag.svg` の写し |
 | `pwa.php` / `manifest.php` / `sw.php` / `sw.js` / `pwa.js` / `icon-maskable.php` | PWA |
 | `design-system.css` | ZasDesignSystem の部品とトークン。生成物なので手で編集しない |
 | `dict.css` | 辞書のスタイル |

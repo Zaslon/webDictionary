@@ -142,6 +142,7 @@ $ogImage = absoluteUrl($config['og_image']);
 <div class="all">
 <a class="skip-link" href="#main">本文へ移動</a>
 <header class="site-header" id="site-header">
+	<div class="site-flag">
 	<div class="site-header__bar">
 <?php
 //ドロワーは JavaScript（showModal）で開くので、動かない環境では出さない（script.js が hidden を外す）。
@@ -154,6 +155,7 @@ $ogImage = absoluteUrl($config['og_image']);
 		<div class="site-brand">
 			<<?php echo $brandTag; ?> class="site-title"><a href="<?php echo h($config['pages']['dict']['path']); ?>"><?php echo h($config['site_title']); ?></a></<?php echo $brandTag; ?>>
 		</div>
+	</div>
 	</div>
 	<nav class="site-nav" aria-label="メインメニュー">
 		<ul class="dads-horizontal-menu">
@@ -202,7 +204,6 @@ $ogImage = absoluteUrl($config['og_image']);
     // 折り返した後の高さでは判定できないため、折り返しを止めて幅で測る
     for (var i = 0; i < sizes.length; i++) {
       title.style.fontSize = (sizes[i] / 16) + 'rem';
-      title.style.lineHeight = sizes[i] === 48 ? '1.4' : '1.3';
       title.style.whiteSpace = 'nowrap';
       var fits = title.scrollWidth <= title.clientWidth;
       title.style.whiteSpace = '';

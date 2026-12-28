@@ -7653,7 +7653,7 @@ html {
 
   --sw-radius-control: calc(8 / 16 * 1rem);
   --sw-radius-chip: calc(6 / 16 * 1rem);
-  --sw-radius-card: calc(12 / 16 * 1rem);
+  --sw-radius-card: calc(6 / 16 * 1rem);
 
   --sw-color-link: var(--color-key-700);
   --sw-color-link-hover: var(--color-key-600);
@@ -9231,7 +9231,7 @@ html {
   --sw-bg-dark-gamma: 1;
   --sw-radius-control: calc(8 / 16 * 1rem);
   --sw-radius-chip: calc(6 / 16 * 1rem);
-  --sw-radius-card: calc(12 / 16 * 1rem);
+  --sw-radius-card: calc(6 / 16 * 1rem);
   --sw-bg-dark-0: #181818;
   --sw-bg-dark-1: #212121;
   --sw-bg-dark-2: #2A2A2A;
