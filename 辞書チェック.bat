@@ -26,7 +26,7 @@ rem mbstring は必須（検索）。gd はホーム画面用アイコンの拡大（app_icon_maskable_
 set "EXT_OPTS=-d extension_dir="%PHP_DIR%ext""
 set "MISSING="
 for %%E in (mbstring gd) do (
-  "%PHP_EXE%" -m | findstr /i /x "%%E" >nul
+  "%PHP_EXE%" -r "exit(extension_loaded('%%E') ? 0 : 1);" 2>nul
   if errorlevel 1 (
     if exist "%PHP_DIR%ext\php_%%E.dll" (
       set "EXT_OPTS=!EXT_OPTS! -d extension=%%E"
