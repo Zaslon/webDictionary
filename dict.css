@@ -48,8 +48,10 @@
 .idyer-font .exampleText,
 .idyer-font li.wordRelation a,
 .idyer-font div.exampleWords a,
-.idyer-font span.etymologyWord {
-	font-family: 'Endrata';
+.idyer-font span.etymologyWord,
+.idyer-font #keyBox {
+	/* 検索欄の訳語など、Endrata に字が無い文字は本文の書体で出す */
+	font-family: 'Endrata', var(--font-family-sans);
 }
 
 /* ============ 基本 ============ */

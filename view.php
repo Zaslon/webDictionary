@@ -130,63 +130,106 @@ function renderContents(array $entry){
 }
 
 //語源欄。デリミタで区切り、単語とみなせる部分だけを検索リンクにする
-//辞書データの凡例にある {造語者/言語略称:単語|意味} の書式に沿って読む。
-//イジェール文字に切り替えてよいのはイジェール語の綴りだけなので、
-//単語部分には直前に置かれた言語略称を持ち回って判定する
+//リンクの範囲とイジェール文字にする範囲は一致しない（廃用語はリンクにならないがイジェール語、外来語はその逆）ため、
+//書体は splitEtymology() で別に決め、リンクの中でも切り替える
 function renderEtymology($text){
+	$segments = splitEtymology($text);
 	$parts = preg_split('/([:\/*>+|])/u', $text, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY);
 	$partsAmount = count($parts);
 	$isNextLink = true;
-	$language = '';       //空文字は略称なし。造語者がイジェール語の要素から作ったことを表す
-	$previousPart = '';
 	foreach ($parts as $index => $singlePart){
 		$isLink = $isNextLink;
 		$isNextLink = true;
-		$isWord = true;
 
 		//「.」を文字列に含むとき
 		if (stripos($singlePart, '.') !== false){
-			$isWord = false;
+			$isLink = false;
 		//文字列が日本語を含むとき
 		}elseif (isDoublebyte($singlePart)){
-			$isWord = false;
+			$isLink = false;
 		//文字列がデリミタで、次に影響を及ぼさないもののとき
 		}elseif (preg_match('/[:\/>+]/u', $singlePart) === 1){
-			$isWord = false;
-			//「:」の左が言語略称。「/」「>」「+」は要素の切れ目なので略称なしに戻す
-			$language = ($singlePart === ':') ? $previousPart : '';
+			$isLink = false;
 		//文字列がデリミタで、次に影響を及ぼすもののとき
 		}elseif (preg_match('/[*|]/u', $singlePart) === 1){
-			$isWord = false;
+			$isLink = false;
 			$isNextLink = false;
 		//右端以外のとき、ひとつ右を見る
 		}elseif ($index + 1 < $partsAmount){
 			if (preg_match('/[:\/]/u', $parts[$index + 1]) === 1){
-				$isWord = false;
+				$isLink = false;
 			}
 		}
-		$previousPart = $singlePart;
 
-		//「*」付きの廃用語はリンクにならないがイジェール語なので、書体だけは切り替える
-		$isIdyer = $isWord && isIdyerLanguage($language);
-		if ($isIdyer){
-			echo '<span class="etymologyWord">';
+		if ($isLink){
+			echo makeLink($singlePart, 'both', 'fwd', 1);
 		}
-		if ($isWord && $isLink){
-			echo makeLink($singlePart, 'both', 'fwd', 1), h($singlePart), '</a>';
-		}else{
-			echo h($singlePart);
-		}
-		if ($isIdyer){
-			echo '</span>';
+		renderEtymologyPart(strlen($singlePart), $segments);
+		if ($isLink){
+			echo '</a>';
 		}
 	}
+}
+
+//$segments の先頭から $length バイト分を取り出して出す。区間が長ければ残りを $segments に戻す
+function renderEtymologyPart($length, array &$segments){
+	while ($length > 0 && $segments){
+		list($segmentText, $isIdyer) = array_shift($segments);
+		$piece = substr($segmentText, 0, $length);
+		if (strlen($segmentText) > $length){
+			array_unshift($segments, array(substr($segmentText, $length), $isIdyer));
+		}
+		$length -= strlen($piece);
+		echo $isIdyer ? '<span class="etymologyWord">' . h($piece) . '</span>' : h($piece);
+	}
+}
+
+//語源欄を array(文字列, イジェール文字にするか) の並びに分ける。つなげると元の文字列に戻る
+//辞書ソフト（ZasDictWin の Services/Etymology.cs）と同じ規則。変えるときは両方をそろえること
+//辞書データの凡例にある {造語者/言語略称:単語|意味} の書式に沿い、+（合成）と >（変化）で区切った区間ごとに、
+//言語略称が無いかイジェール語系のときの「単語」だけを対象にする
+function splitEtymology($text){
+	$segments = array();
+	foreach (preg_split('/([+>])/', $text, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY) as $section){
+		if ($section === '+' || $section === '>'){
+			$segments[] = array($section, false);
+			continue;
+		}
+		//造語者/
+		if (preg_match('/^[A-Za-z]+\//', $section, $match) === 1){
+			$segments[] = array($match[0], false);
+			$section = substr($section, strlen($match[0]));
+		}
+		//言語略称:（英字と . だけの4字以内。長いものは略称ではなく単語とみなす）
+		$isIdyer = true;
+		if (preg_match('/^([A-Za-z][A-Za-z.]{0,3}):/', $section, $match) === 1){
+			$isIdyer = isIdyerLanguage($match[1]);
+			$segments[] = array($match[0], false);
+			$section = substr($section, strlen($match[0]));
+		}
+		//|意味
+		$barPosition = strpos($section, '|');
+		$word = ($barPosition === false) ? $section : substr($section, 0, $barPosition);
+		$meaning = substr($section, strlen($word));
+		if ($isIdyer){
+			//和訳や引用符が紛れていることがあるため、綴りに使う文字の連なりだけに絞る
+			foreach (preg_split("/([A-Za-z'\\-]+)/", $word, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY) as $run){
+				$segments[] = array($run, preg_match("/^[A-Za-z'\\-]/", $run) === 1);
+			}
+		}elseif ($word !== ''){
+			$segments[] = array($word, false);
+		}
+		if ($meaning !== ''){
+			$segments[] = array($meaning, false);
+		}
+	}
+	return $segments;
 }
 
 //語源欄の言語略称のうち、イジェール語を指すもの。
 //i.a（宗教語）やi.s（セコーレ方言）のような方言・位相の略称も同じ文字を使う
 function isIdyerLanguage($language){
-	return ($language === '' || $language === 'i' || strpos($language, 'i.') === 0);
+	return preg_match('/^i(\.|$)/i', $language) === 1;
 }
 
 //例文を持たない語では欄ごと出さない

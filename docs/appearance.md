@@ -62,5 +62,8 @@ JavaScript や `showModal` が無ければ水平メニューを横スクロー�
 状態は `localStorage` の `idyerFont` に持ち、`<html>` に `idyer-font` クラスを付ける。描画前に確定させるため `<head>` で同期読み込みする。
 優先順位：保存済みの設定 → URL の `Idf`（保存済みが無いときだけ見て保存する）→ 既定のフォント。
 
+対象は見出し語・例文・関連語・使用単語・検索欄と、語源欄のうちイジェール語の綴りの部分。
+語源欄の切り分けは `view.php` の `splitEtymology()` で、辞書ソフト（ZasDictWin の `Services/Etymology.cs`）と同じ規則。変えるときは両方をそろえる。
+
 ## アセットの版
 CSS・JS は `func.php` の `assetUrl()` で `?v=更新時刻` を付けて読む。

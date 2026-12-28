@@ -561,6 +561,37 @@ ob_start();
 renderLegend(null);
 is_same('凡例が無ければその旨を出す', '<p>凡例はまだ登録されていません。</p>', ob_get_clean());
 
+//語源欄でイジェール文字にする範囲。<…> が対象。例は辞書ソフト（ZasDictWin の Tests/EtymologyTests.cs）と同じ
+function show_etymology($text){
+	return implode(' ', array_map(function ($segment){
+		return $segment[1] ? '<' . $segment[0] . '>' : '[' . $segment[0] . ']';
+	}, splitEtymology($text)));
+}
+foreach (array(
+	'' => '',
+	'dos+icen' => '<dos> [+] <icen>',
+	'cal/mo+aker' => '[cal/] <mo> [+] <aker>',
+	'*nes+for|足の重ねる所' => '[*] <nes> [+] <for> [|足の重ねる所]',
+	'ru:Кобальт' => '[ru:] [Кобальт]',
+	'a:>i.t:' => '[a:] [>] [i.t:]',
+	'nudi>' => '<nudi> [>]',
+	'i:sAna' => '[i:] <sAna>',
+	'i.s:ab' => '[i.s:] <ab>',
+	'i.r:ab' => '[i.r:] <ab>',
+	'en:apple' => '[en:] [apple]',
+	'ix:apple' => '[ix:] [apple]',
+	'abcde:xyz' => '<abcde> [:] <xyz>',
+	'かりぐら/mo' => '[かりぐら/] <mo>',
+	'「ab」' => '[「] <ab> [」]',
+) as $etymology => $expected){
+	is_same('語源欄の書体の範囲: ' . $etymology, $expected, show_etymology($etymology));
+}
+foreach (array('cal/mo+aker>|原義>|変化後', 'ru:Кобальт+i:ab|意味', '++>>', "afaveからの<誤>'生成'") as $etymology){
+	ob_start();
+	renderEtymology($etymology);
+	is_same('語源欄の文字が欠けない: ' . $etymology, $etymology, htmlspecialchars_decode(strip_tags(ob_get_clean()), ENT_QUOTES));
+}
+
 ob_start();
 renderLegend("   \n\n  ");
 is_same('凡例が空白だけでもその旨を出す', '<p>凡例はまだ登録されていません。</p>', ob_get_clean());
