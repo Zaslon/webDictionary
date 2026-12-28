@@ -11,15 +11,25 @@
      役割のトークンはダークモードでも値が切り替わるので、ここにダーク用の指定は要らない。
    - 寸法は rem で書き、px の値は calc(16 / 16 * 1rem) の形にする（文字の倍率に比例させるため）。
    - 768px は ZasDesignSystem の tokens.md の breakpoint-split。header.php・script.js と同じ値。
-   - ヘッダ・フッタ・見出しの規則は本体の css/style.css の写し。本体を変えたらここも合わせること。 */
+   - ヘッダ・サイト情報の帯・フッタ・見出しの規則は本体の css/style.css の写し。本体を変えたらここも合わせること。 */
+
+/* 旗の色。本体と同じ値で、flag.svg の地の色とそろえる。ヘッダの専用色で、明暗で変えない。 */
+:root {
+	--site-color-flag: #4f1650;
+	--site-color-on-brand: #fff;
+}
 
 /* ============ 書体 ============ */
 
+/* イジェール文字用。ライセンスは vendor/LICENSE-MonMomar.txt。
+   符号と字形が対応しない書体なので、版の違いで字が変わらないよう端末のもの（local()）は使わない */
 @font-face {
-	font-family: 'Endrata';
-	src:
-	url('Endrata-bold.woff') format('woff'),
-	url('Endrata-bold.ttf') format('truetype');
+	font-family: 'MonMomar'; font-weight: 400; font-display: swap;
+	src: url('vendor/MonMomar-Regular.ttf') format('truetype');
+}
+@font-face {
+	font-family: 'MonMomar'; font-weight: 700; font-display: swap;
+	src: url('vendor/MonMomar-Bold.ttf') format('truetype');
 }
 
 /* 発音記号（IPA）用。端末に入っていればlocal()で拾い、無いときだけ落とす。
@@ -36,14 +46,17 @@
 }
 
 /* イジェール文字表示。dict.jsが<html>にクラスを付ける
-   関連語・使用単語は欄ごとではなくリンクだけを対象にする。
+   もしかして・関連語・使用単語は欄ごとではなくリンクだけを対象にする。
    欄には見出し（span.wordRelation・span.exampleLabel）と区切りの読点が地の文として混ざるため */
 .idyer-font .wordForm,
 .idyer-font .exampleText,
+.idyer-font p.suggest a,
 .idyer-font li.wordRelation a,
 .idyer-font div.exampleWords a,
-.idyer-font span.etymologyWord {
-	font-family: 'Endrata';
+.idyer-font span.etymologyWord,
+.idyer-font #keyBox {
+	/* 検索欄の訳語など、MonMomar に字が無い文字は本文の書体で出す */
+	font-family: 'MonMomar', var(--font-family-sans);
 }
 
 /* ============ 基本 ============ */
@@ -52,12 +65,6 @@ html {
 	-webkit-text-size-adjust: 100%;
 	scrollbar-color: var(--sw-color-scrollbar-thumb) var(--sw-color-scrollbar-track);
 }
-/* ヘッダと本文の最大幅。本体（1200）はサイドバーとの 2 段で埋める幅で、サイドバーの無い辞書では右が空き、
-   語法などの段落も 1 行 60 字前後と長すぎる。そこで既定は 1 行 50 字程度に収まる幅にし、
-   グラフと幅の広い表のあるページ（header.php の $pageWide）だけ本体と同じ幅にする。 */
-body { --dict-page-width: calc(880 / 16 * 1rem); }
-body.page-wide { --dict-page-width: calc(1200 / 16 * 1rem); }
-
 body {
 	margin: 0;
 	background-color: var(--sw-color-background);
@@ -92,32 +99,47 @@ ul.navigation a:focus-visible,
 	color: var(--color-neutral-black);
 }
 
-/* ============ ヘッダ（最大幅を除き本体の css/style.css と同じ） ============ */
-.site-header {
-	border-bottom: 1px solid var(--sw-color-border);
-}
+/* ============ ヘッダ ============ */
+/* 本文も含め、最大幅と左右の余白は本体と同じ値。行き来したときに左右の端がずれないようにするため */
 .site-header__bar,
-.site-nav {
-	max-width: var(--dict-page-width);
-	margin: 0 auto;
-	padding: 0 calc(16 / 16 * 1rem);
+.site-nav,
+.content,
+.sidebar__inner {
+	max-width: calc(1200 / 16 * 1rem);
+	margin-inline: auto;
+	padding-inline: calc(24 / 16 * 1rem);
+}
+/* --flag-crest は紋章の直径、--flag-right は画面の右端から紋章の中心までの長さ。
+   倍率は flag.svg の viewBox で決まる（紋章の直径 200、図の高さ 800、紋章の中心から図の右端まで 1000）。
+   flag.svg は本体の css/flag.svg の写し。Service Worker の控えにも入るよう辞書側に置いている。差し替えるときは倍率もそろえること。 */
+.site-flag {
+	--flag-crest: calc(108 / 16 * 1rem);
+	--flag-right: calc(228 / 16 * 1rem);
+	background: var(--site-color-flag) url("flag.svg") right calc(var(--flag-right) - var(--flag-crest) * 5) center / auto calc(var(--flag-crest) * 4) no-repeat;
+	color: var(--site-color-on-brand);
 }
 .site-header__bar {
 	display: flex; align-items: center; gap: calc(8 / 16 * 1rem);
-	padding-top: calc(16 / 16 * 1rem);
-	padding-bottom: calc(16 / 16 * 1rem);
+	min-height: calc(128 / 16 * 1rem);
 }
-.site-brand { flex: 1; min-width: 0; }
+/* 辞書のサイト名は本体より長く、紋章に重なるため、右を空けておく。fitSiteHeader はこの余白を除いた幅に収める */
+.site-brand { flex: 1; min-width: 0; padding-right: calc(274 / 16 * 1rem); }
 .site-title {
 	margin: 0;
 	/* tokens.md の text-display。Noto Serif Display は日本語の字形を持たないので Noto Serif JP を後ろに置く */
 	font-family: "Noto Serif Display", "Noto Serif JP", Georgia, "Times New Roman", serif;
-	font-size: calc(48 / 16 * 1rem); font-weight: 400; line-height: 1.4; letter-spacing: 0;
+	font-size: calc(48 / 16 * 1rem); font-weight: 400; line-height: 1.3; letter-spacing: 0;
 	/* 辞書のサイト名は和文で長く、狭い画面で語の途中（「オ／ンライン」）で折り返すため、空白で折り返させる */
 	word-break: keep-all;
 }
-.site-title a:any-link { color: var(--sw-color-text); text-decoration: none; }
+.site-title a:any-link { color: inherit; text-decoration: none; }
 .site-title a:hover { text-decoration: underline; text-decoration-thickness: calc(1 / 16 * 1rem); }
+.site-header__menu-button:not(:focus-visible) { color: inherit; }
+@media (hover: hover) {
+	.site-header__menu-button:hover:not(:focus-visible) { background-color: rgb(0 0 0 / 0.25); }
+}
+/* 先頭の項目の字を、本文の左端にそろえる（項目の内側の余白 20 の分だけ外へ出す） */
+.site-nav .dads-horizontal-menu { margin-inline: calc(-20 / 16 * 1rem); }
 /* 明暗の切り替え（水平メニューとドロワーの末尾）。移動先ではなく操作なので、太字にせず移動先と見分ける。
    絵と文言は「押すとなる明暗」の分だけを出す（script.js が hidden を付け替える）。 */
 html:not(.js-enabled) .site-theme-item { display: none; }
@@ -132,35 +154,34 @@ html:not(.js-enabled) .site-theme-item { display: none; }
 .site-header:not([data-nav]) .dads-horizontal-menu { overflow-x: auto; }
 /* 項目の中で折り返すと 1 行に収まって見え、ドロワーへ切り替える判定（scrollWidth）が効かない */
 .site-nav .dads-horizontal-menu__item-inner { white-space: nowrap; }
-/* 水平メニューはヘッダの下罫と二重にならないよう、メニュー側の罫を下罫として使う */
-.site-header[data-nav="bar"] { border-bottom: none; }
+/* メニューの下の罫は画面の端まで引くので、部品が持つ罫は消す */
+.site-header:not([data-nav="drawer"]) { border-bottom: 1px solid var(--sw-color-divider); }
+.site-nav .dads-horizontal-menu { border-bottom: none; }
 
 @media (max-width: 767.98px) {
-	.site-header__bar { padding-top: calc(8 / 16 * 1rem); padding-bottom: calc(8 / 16 * 1rem); }
+	.site-header__bar,
+	.site-nav,
+	.content,
+	.sidebar__inner { padding-inline: calc(16 / 16 * 1rem); }
+	.site-header__bar { min-height: calc(96 / 16 * 1rem); }
+	/* 紋章の右半分は画面の外へ出す */
+	.site-flag { --flag-crest: calc(112 / 16 * 1rem); --flag-right: calc(6 / 16 * 1rem); }
+	.site-brand { padding-right: calc(54 / 16 * 1rem); }
 	/* JavaScript が動かないときだけ効く。動くときは fitSiteHeader が 1 行に収まる大きさを style に書く */
-	.site-title { font-size: calc(24 / 16 * 1rem); line-height: 1.3; }
+	.site-title { font-size: calc(24 / 16 * 1rem); }
 }
 
 /* ============ レイアウト ============ */
-.content {
-	max-width: var(--dict-page-width);
-	margin: 0 auto;
-	/* 下端はフッタの罫でも区切るため、区画の間（64）より一段小さくする */
-	padding: calc(32 / 16 * 1rem) calc(16 / 16 * 1rem);
-}
+.content { padding-block: calc(32 / 16 * 1rem) calc(64 / 16 * 1rem); }
 .content p { margin: 0 0 calc(16 / 16 * 1rem); }
 
 @media (max-width: 767.98px) {
-	.content { padding-top: calc(24 / 16 * 1rem); }
+	.content { padding-block: calc(24 / 16 * 1rem) calc(40 / 16 * 1rem); }
 }
 
-/* ============ ページの見出し（本体の .content h1 と同じ） ============
-   左の縦棒の太さで階層を示し、下に罫を引く。縦棒はキーカラー（_css/build.mjs で灰色に置き換えている）。 */
+/* ============ ページの見出し（本体の .content h1 と同じ） ============ */
 .content h1 {
 	margin: 0 0 calc(16 / 16 * 1rem);
-	padding: 0 0 calc(4 / 16 * 1rem) calc(12 / 16 * 1rem);
-	border-left: calc(10 / 16 * 1rem) solid var(--sw-color-accent-fill);
-	border-bottom: 1px solid var(--sw-color-border);
 	font-size: calc(28 / 16 * 1rem); line-height: 1.5; letter-spacing: 0.01em;
 }
 .entry-header { margin-bottom: calc(24 / 16 * 1rem); }
@@ -288,7 +309,7 @@ li.wordForm {
 	font-weight: bold;
 }
 
-/* 見出し語に併記する発音記号。イジェール文字表示のときもIPAはEndrataに無いため、
+/* 見出し語に併記する発音記号。イジェール文字表示のときもIPAはMonMomarに無いため、
    .idyer-font .wordForm の書体指定をここで打ち消す */
 span.wordPronunciation {
 	margin-left: 0.4em;
@@ -419,23 +440,24 @@ ul.navigation li.navigationGap {
    見た目も本体の記事本文（css/style.css の .entry）と同じ規則を写す。
    本体が無い環境では辞書側の簡易な変換（markdown.php）が素の HTML を出すため、素の要素にも同じ形を付ける。
    辞書の他のページに影響しないよう、すべて .legend の下に閉じておく。 */
+/* 大きさのほかに形でも階層を示す：h2 は帯、h3 は下線、h4 以下は薄い下線 */
 .legend h2 {
 	margin: calc(48 / 16 * 1rem) 0 calc(16 / 16 * 1rem);
-	padding: 0 0 calc(4 / 16 * 1rem) calc(12 / 16 * 1rem);
-	border-left: calc(5 / 16 * 1rem) solid var(--sw-color-accent-fill);
-	border-bottom: 1px solid var(--sw-color-border);
+	padding: calc(8 / 16 * 1rem) calc(16 / 16 * 1rem);
+	border-radius: var(--sw-radius-chip);
+	background-color: var(--sw-color-surface-2);
 	font-size: calc(20 / 16 * 1rem); line-height: 1.5;
 }
 .legend h3 {
 	margin: calc(32 / 16 * 1rem) 0 calc(8 / 16 * 1rem);
-	padding: 0 0 calc(4 / 16 * 1rem) calc(8 / 16 * 1rem);
+	padding-bottom: calc(4 / 16 * 1rem);
 	border-bottom: 1px solid var(--sw-color-border);
 	font-size: calc(18 / 16 * 1rem); line-height: 1.6;
 }
 .legend :is(h4, h5, h6) {
 	margin: calc(24 / 16 * 1rem) 0 calc(8 / 16 * 1rem);
-	padding: 0 0 calc(2 / 16 * 1rem) calc(8 / 16 * 1rem);
-	border-bottom: 1px solid var(--sw-color-border);
+	padding-bottom: calc(2 / 16 * 1rem);
+	border-bottom: 1px solid var(--sw-color-divider);
 	font-size: calc(16 / 16 * 1rem); line-height: 1.7;
 }
 .legend > :first-child { margin-top: 0; }
@@ -499,13 +521,33 @@ ul.navigation li.navigationGap {
 	height: calc(360 / 16 * 1rem);
 }
 
-/* ============ フッタ（本体の css/style.css と同じ） ============ */
+/* ============ サイト情報の帯（site-info.php）とフッタ（本体の css/style.css と同じ） ============ */
+.sidebar { border-top: 1px solid var(--sw-color-divider); background-color: var(--sw-color-surface); }
+.sidebar__inner {
+	display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(48 / 16 * 1rem);
+	padding-block: calc(48 / 16 * 1rem);
+}
+@media (max-width: 1023.98px) { .sidebar__inner { gap: calc(32 / 16 * 1rem); } }
+@media (max-width: 767.98px) {
+	.sidebar__inner { grid-template-columns: minmax(0, 1fr); padding-block: calc(32 / 16 * 1rem); }
+}
+.sidebar h2 { margin: 0 0 calc(8 / 16 * 1rem); font-size: calc(18 / 16 * 1rem); line-height: 1.6; }
+/* 項目の字を見出しの左端にそろえる（項目の内側の余白 16 の分だけ外へ出す） */
+.sidebar .dads-menu-list { margin-left: calc(-16 / 16 * 1rem); }
+/* メニューリストの項目は上下に透明な余白（操作範囲）を持つので、見出しとの間はその余白だけにする */
+.sidebar h2:has(+ .dads-menu-list), .sidebar-profile__text:has(+ .dads-menu-list) { margin-bottom: 0; }
+.sidebar-profile__head { display: flex; align-items: center; gap: calc(16 / 16 * 1rem); }
+.sidebar-profile__icon { width: calc(64 / 16 * 1rem); height: calc(64 / 16 * 1rem); border-radius: 50%; corner-shape: round; flex: none; }
+.sidebar-profile__name { margin: 0; font-weight: bold; }
+.sidebar-profile__text { margin: calc(8 / 16 * 1rem) 0; }
+
 .site-footer {
-	border-top: 1px solid var(--sw-color-border);
 	padding: calc(16 / 16 * 1rem);
 	color: var(--sw-color-text-secondary);
 	text-align: center;
 }
+/* 本体が無い環境では帯が出ないので、罫で本文と区切る */
+.content + .site-footer { border-top: 1px solid var(--sw-color-divider); }
 .site-footer p { margin: 0; font-size: calc(14 / 16 * 1rem); }
 
 /* ============ 狭い画面 ============ */

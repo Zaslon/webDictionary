@@ -5,6 +5,7 @@ $pageBodyScripts = isset($pageBodyScripts) ? $pageBodyScripts : array();
 $pageBodyScripts[] = 'pwa.js';//ホーム画面に追加したときのため、どのページからでもService Workerを登録する
 ?>
 </main>
+<?php require __DIR__ . '/site-info.php'; ?>
 <footer class="site-footer">
 	<p><?php echo h(copyrightText()); ?></p>
 </footer>

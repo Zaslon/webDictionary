@@ -11,7 +11,6 @@ $legend = isset($json['legend']) ? $json['legend'] : null;
 
 $pageMenu = buildPageMenu('legend');
 $pageHeadingInContent = true;//凡例の本文が「# 凡例」で始まる
-$pageWide = true;//幅の広い表がある
 require __DIR__ . '/header.php';
 ?>
 		<div class="dictVer">

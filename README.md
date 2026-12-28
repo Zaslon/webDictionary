@@ -10,7 +10,6 @@ zaslon.info 本体（zaslon-site）の `dict/` に置く前提で動く。
 - PHP は PATH → `C:\php` → `C:\xampp\php` の順に探す。環境変数 `PHP_EXE` で指定可。`mbstring` が無ければ `ext` から足して起動する
 - 隣に `zaslon-site` があればそれをドキュメントルートにする（サイト直下のアイコンも出る）。凡例は辞書側の簡易変換で出る
 - 待ち受けは `127.0.0.1:8081` のみ。本体の `ブログチェック.bat`（8080）と同時に動かせる
-- `Endrata` フォントはリポジトリに無いため、イジェール文字表示は既定のフォントになる
 
 ### テスト
 ```
@@ -41,6 +40,8 @@ php logger/idyer_logger.php
 | `view.php` | 検索結果の HTML 出力 |
 | `markdown.php` | 凡例用の簡易 Markdown 変換（本体が無い環境用） |
 | `header.php` / `footer.php` | 全ページ共通のレイアウト |
+| `site-info.php` | フッタの上のサイト情報の帯（[docs/site.md](docs/site.md)） |
+| `flag.svg` | ヘッダの旗の図。本体の `css/flag.svg` の写し |
 | `pwa.php` / `manifest.php` / `sw.php` / `sw.js` / `pwa.js` / `icon-maskable.php` | PWA |
 | `design-system.css` | ZasDesignSystem の部品とトークン。生成物なので手で編集しない |
 | `dict.css` | 辞書のスタイル |

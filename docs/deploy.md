@@ -10,7 +10,6 @@ GitHub Actions の「デプロイ」（`.github/workflows/deploy.yml`）を手�
 | --- | --- | --- |
 | `idyer.json` | 別リポジトリで管理 | しない |
 | `logger/` | サーバの `dictLog.csv` が実データ。`idyer_logger.php` を直したら手で上げる | しない |
-| `Endrata-bold.woff` `Endrata-bold.ttf` | リポジトリに無い。手で上げる | しない |
 | `cache/` | サーバ側で生成 | しない |
 | `_css/` `_local/` `*.bat` `tests/` `docs/` `README.md` `.github/` `.gitignore` | 表示に使わない。`tests/` は公開すると Web から実行できてしまう | する |
 

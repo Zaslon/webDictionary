@@ -6,7 +6,6 @@
 //  $pageScripts : <head>で読み込む追加スクリプトのURL。描画前に効かせたいものだけ置く
 //  $pageDeferredScripts : deferで読み込む追加スクリプトのURL。描画を待たせたくないもの
 //  $pageNoIndex : trueにすると検索避け（noindex）を出し、canonicalは出さない
-//  $pageWide    : trueにするとヘッダと本文を本体（zaslon-site）と同じ広い幅にする。グラフや幅の広い表のあるページ用
 //<main>は開いたまま返す。footer.php が閉じる。
 //見た目の部品は ZasDesignSystem（design-system.css）のものをマークアップごと使う。
 //クラス名・data-* 属性・読み上げ用の要素を省くと部品の見た目や読み上げが崩れるので、消さないこと。
@@ -26,7 +25,6 @@ $pageDeferredScripts = isset($pageDeferredScripts) ? $pageDeferredScripts : arra
 $pageNoIndex = isset($pageNoIndex) ? $pageNoIndex : false;
 $pageHeading = isset($pageHeading) ? $pageHeading : null;
 $pageHeadingInContent = isset($pageHeadingInContent) ? $pageHeadingInContent : false;
-$pageWide = isset($pageWide) ? $pageWide : false;
 $brandTag = ($pageHeading === null && !$pageHeadingInContent) ? 'h1' : 'p';
 ?>
 <!DOCTYPE html>
@@ -139,11 +137,12 @@ $ogImage = absoluteUrl($config['og_image']);
 <meta name="apple-mobile-web-app-title" content="<?php echo h($config['app_name']); ?>" />
 <title><?php echo h($config['site_title']); ?></title>
 </head>
-<body<?php echo $pageWide ? ' class="page-wide"' : ''; ?>>
+<body>
 <?php //livesearch.js がページ内の移動の知らせ（dict:navigate）をこの要素で受けるため、class="all" を消さないこと ?>
 <div class="all">
 <a class="skip-link" href="#main">本文へ移動</a>
 <header class="site-header" id="site-header">
+	<div class="site-flag">
 	<div class="site-header__bar">
 <?php
 //ドロワーは JavaScript（showModal）で開くので、動かない環境では出さない（script.js が hidden を外す）。
@@ -156,6 +155,7 @@ $ogImage = absoluteUrl($config['og_image']);
 		<div class="site-brand">
 			<<?php echo $brandTag; ?> class="site-title"><a href="<?php echo h($config['pages']['dict']['path']); ?>"><?php echo h($config['site_title']); ?></a></<?php echo $brandTag; ?>>
 		</div>
+	</div>
 	</div>
 	<nav class="site-nav" aria-label="メインメニュー">
 		<ul class="dads-horizontal-menu">
@@ -204,7 +204,6 @@ $ogImage = absoluteUrl($config['og_image']);
     // 折り返した後の高さでは判定できないため、折り返しを止めて幅で測る
     for (var i = 0; i < sizes.length; i++) {
       title.style.fontSize = (sizes[i] / 16) + 'rem';
-      title.style.lineHeight = sizes[i] === 48 ? '1.4' : '1.3';
       title.style.whiteSpace = 'nowrap';
       var fits = title.scrollWidth <= title.clientWidth;
       title.style.whiteSpace = '';

@@ -8,7 +8,6 @@ $pageMenu = buildPageMenu('chart');
 $pageScripts = array('https://www.gstatic.com/charts/loader.js');
 $pageBodyScripts = array('wordchart.js');
 $pageHeading = '単語数推移';
-$pageWide = true;
 require __DIR__ . '/header.php';
 ?>
 		<div id="wordchart"></div>
