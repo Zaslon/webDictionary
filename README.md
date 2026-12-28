@@ -33,6 +33,7 @@ php logger/idyer_logger.php
 | `dict.php` | 検索ページ。パラメータの解釈と組み立てのみ |
 | `results.php` | 検索結果の断片（`#results` の中身）。`livesearch.js` が使う |
 | `example.php` / `legend.php` / `chart.php` | 例文一覧・凡例・単語数推移のページ |
+| `spec.php` / `spec.md` | 検索仕様のページと、その本文 |
 | `offline.php` | 通信できないときに Service Worker が出すページ |
 | `config.php` | サイト共通設定 |
 | `func.php` | 設定読み込み、文字列処理、辞書順ソート、データ読み込み、キャッシュ |

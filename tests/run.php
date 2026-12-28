@@ -918,7 +918,7 @@ is_same('ホーム画面の名前はconfig.phpのapp_nameから取る', $config[
 is_same('アプリの名前はサイト名と揃える', $config['site_title'], $manifest['name']);
 is_same(
 	'ショートカットは検索ページ以外のページを、今いる場所からのURLで出す',
-	array('/dict/example.php', '/dict/legend.php', '/dict/chart.php'),
+	array('/dict/spec.php', '/dict/example.php', '/dict/legend.php', '/dict/chart.php'),
 	array_map(function ($shortcut){ return $shortcut['url']; }, $manifest['shortcuts'])
 );
 
@@ -957,7 +957,7 @@ is_same('生成元の全部品入りのCSSは取っておかない', array(), pr
 $menu = buildPageMenu('example');
 is_same('メニューは今のページも残し、そこにだけ印を付ける', array('例文一覧'),
 	array_values(array_map(function ($item){ return $item['label']; }, array_filter($menu, function ($item){ return $item['current']; }))));
-is_same('メニューはconfig.phpの前後の項目を挟む', count($config['menu_before']) + count($config['pages']) + count($config['menu_after']), count($menu));
+is_same('メニューはconfig.phpのpagesの後にmenu_afterを並べる', count($config['pages']) + count($config['menu_after']), count($menu));
 $page = renderScript('example.php', array());
 is_same('今のページのメニュー項目にaria-currentを付ける（水平メニューとドロワー）', 2,
 	substr_count($page, 'href="/dict/example.php" aria-current="page"') + substr_count($page, 'href="/dict/example.php" data-current aria-current="page"'));

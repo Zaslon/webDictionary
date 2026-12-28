@@ -72,7 +72,7 @@ function chartOptions() {
 	const background = themeColor('--sw-color-background', '#ffffff');
 	const secondary = themeColor('--sw-color-text-secondary', '#666666');
 	const divider = themeColor('--sw-color-divider', '#e6e6e6');
-	const link = themeColor('--sw-color-link', '#1A5FB4');
+	const link = themeColor('--sw-color-link', '#2E49C1');
 	const axis = {
 		titleTextStyle: {color: secondary},
 		textStyle: {color: secondary},

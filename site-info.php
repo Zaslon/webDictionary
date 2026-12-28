@@ -2,7 +2,7 @@
 //フッタの上に敷く、サイト情報の帯。footer.php から読み込まれる。
 //中身は本体の common/config.php をそのまま読み、マークアップは本体の common/sidebar.php に合わせる。
 //本体の common/lib.php は、辞書の func.php と同じ h() を定義していて読み込めない。
-//検索とタグの欄は lib.php の集計が要るため出さず、代わりに本体のメニューを並べる。
+//検索とタグの欄は lib.php の集計が要るため出さない。
 $siteConfigFile = __DIR__ . '/../common/config.php';//辞書はサイト直下の/dict/に置く
 if (!is_file($siteConfigFile)){
 	return;
@@ -16,9 +16,6 @@ if (!empty($siteConfig['sections']['idyerin']['sidebar'])){
 			$linkGroups[] = array('title' => isset($widget['title']) ? $widget['title'] : 'リンク', 'items' => $widget['items']);
 		}
 	}
-}
-if (!empty($siteConfig['menu'])){
-	$linkGroups[] = array('title' => $siteConfig['site_title'], 'items' => $siteConfig['menu']);
 }
 if (!$profile && !$linkGroups){
 	return;
