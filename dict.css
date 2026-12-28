@@ -21,11 +21,15 @@
 
 /* ============ 書体 ============ */
 
+/* イジェール文字用。ライセンスは vendor/LICENSE-MonMomar.txt。
+   符号と字形が対応しない書体なので、版の違いで字が変わらないよう端末のもの（local()）は使わない */
 @font-face {
-	font-family: 'Endrata';
-	src:
-	url('Endrata-bold.woff') format('woff'),
-	url('Endrata-bold.ttf') format('truetype');
+	font-family: 'MonMomar'; font-weight: 400; font-display: swap;
+	src: url('vendor/MonMomar-Regular.ttf') format('truetype');
+}
+@font-face {
+	font-family: 'MonMomar'; font-weight: 700; font-display: swap;
+	src: url('vendor/MonMomar-Bold.ttf') format('truetype');
 }
 
 /* 発音記号（IPA）用。端末に入っていればlocal()で拾い、無いときだけ落とす。
@@ -42,16 +46,17 @@
 }
 
 /* イジェール文字表示。dict.jsが<html>にクラスを付ける
-   関連語・使用単語は欄ごとではなくリンクだけを対象にする。
+   もしかして・関連語・使用単語は欄ごとではなくリンクだけを対象にする。
    欄には見出し（span.wordRelation・span.exampleLabel）と区切りの読点が地の文として混ざるため */
 .idyer-font .wordForm,
 .idyer-font .exampleText,
+.idyer-font p.suggest a,
 .idyer-font li.wordRelation a,
 .idyer-font div.exampleWords a,
 .idyer-font span.etymologyWord,
 .idyer-font #keyBox {
-	/* 検索欄の訳語など、Endrata に字が無い文字は本文の書体で出す */
-	font-family: 'Endrata', var(--font-family-sans);
+	/* 検索欄の訳語など、MonMomar に字が無い文字は本文の書体で出す */
+	font-family: 'MonMomar', var(--font-family-sans);
 }
 
 /* ============ 基本 ============ */
@@ -304,7 +309,7 @@ li.wordForm {
 	font-weight: bold;
 }
 
-/* 見出し語に併記する発音記号。イジェール文字表示のときもIPAはEndrataに無いため、
+/* 見出し語に併記する発音記号。イジェール文字表示のときもIPAはMonMomarに無いため、
    .idyer-font .wordForm の書体指定をここで打ち消す */
 span.wordPronunciation {
 	margin-left: 0.4em;

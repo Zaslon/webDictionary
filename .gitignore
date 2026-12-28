@@ -3,3 +3,5 @@
 .vs
 cache/
 idyer.json
+# 同梱するイジェール文字の書体
+!/vendor/MonMomar-*.ttf
