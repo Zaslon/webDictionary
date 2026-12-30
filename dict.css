@@ -86,18 +86,16 @@ img { max-width: 100%; height: auto; }
 }
 .skip-link:focus { transform: none; }
 
-/* DADS のフォーカス表示（黒の外枠と黄の内側）。部品を持たない要素だけに付ける。 */
+/* フォーカス表示（tokens.md の color-focus の枠）。部品を持たない要素だけに付ける。 */
 .skip-link:focus-visible,
 ul.navigation a:focus-visible,
 .legend table:focus-visible {
-	outline: calc(4 / 16 * 1rem) solid var(--color-neutral-black);
+	outline: calc(4 / 16 * 1rem) solid var(--sw-color-focus);
 	outline-offset: calc(2 / 16 * 1rem);
-	box-shadow: 0 0 0 calc(2 / 16 * 1rem) var(--color-primitive-yellow-300);
 }
-.skip-link:focus-visible {
-	background-color: var(--color-primitive-yellow-300);
-	color: var(--color-neutral-black);
-}
+/* ヘッダの旗に重なって出るため、地を塗り、枠もその内側に描く。外側に描くと旗の地の色に溶ける */
+.skip-link { background-color: var(--sw-color-background); }
+.skip-link:focus-visible { outline-offset: calc(-4 / 16 * 1rem); }
 
 /* ============ ヘッダ ============ */
 /* 本文も含め、最大幅と左右の余白は本体と同じ値。行き来したときに左右の端がずれないようにするため */
@@ -117,6 +115,8 @@ ul.navigation a:focus-visible,
 	--flag-right: calc(228 / 16 * 1rem);
 	background: var(--site-color-flag) url("flag.svg") right calc(var(--flag-right) - var(--flag-crest) * 5) center / auto calc(var(--flag-crest) * 4) no-repeat;
 	color: var(--site-color-on-brand);
+	/* 旗の地の上ではアクセントの色の枠が見えない */
+	--sw-color-focus: var(--site-color-on-brand);
 }
 .site-header__bar {
 	display: flex; align-items: center; gap: calc(8 / 16 * 1rem);
@@ -134,9 +134,9 @@ ul.navigation a:focus-visible,
 }
 .site-title a:any-link { color: inherit; text-decoration: none; }
 .site-title a:hover { text-decoration: underline; text-decoration-thickness: calc(1 / 16 * 1rem); }
-.site-header__menu-button:not(:focus-visible) { color: inherit; }
+.site-header__menu-button { color: inherit; }
 @media (hover: hover) {
-	.site-header__menu-button:hover:not(:focus-visible) { background-color: rgb(0 0 0 / 0.25); }
+	.site-header__menu-button:hover { background-color: rgb(0 0 0 / 0.25); }
 }
 /* 先頭の項目の字を、本文の左端にそろえる（項目の内側の余白 20 の分だけ外へ出す） */
 .site-nav .dads-horizontal-menu { margin-inline: calc(-20 / 16 * 1rem); }
